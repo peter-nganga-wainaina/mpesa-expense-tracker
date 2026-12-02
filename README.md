@@ -21,21 +21,29 @@ The app then shows spending per category, month by month.
 
 Shown with made-up sample data.
 
-**A new M-Pesa payment** asks for a category, suggesting the one used last time for that merchant (light, then dark)
-
-![Notification asking to categorize a Ksh480 payment, with Food, Transport and Other buttons](docs/screenshots/notification-light.png) ![The same notification in dark mode](docs/screenshots/notification-dark.png)
-
-**To categorize:** anything not yet filed, with the full category picker (light, then dark)
-
-![Category picker sheet over the list of transactions to categorize](docs/screenshots/categorize-light.png) ![The category picker in the dark theme](docs/screenshots/categorize-dark.png)
-
-**History**, by day, with each day's spending and its fees (light, then dark)
-
-![History list grouped by day, each day showing the amount spent including M-Pesa fees](docs/screenshots/history-light.png) ![History in the dark theme](docs/screenshots/history-dark.png)
-
-**Insights:** a month's money out by category, and the net (light, then dark)
-
-![Insights for November: donut chart, categories largest first, and net for the month](docs/screenshots/insights-light.png) ![Insights in the dark theme](docs/screenshots/insights-dark.png)
+<table>
+  <tr><th></th><th>Light</th><th>Dark</th></tr>
+  <tr>
+    <td><b>A new M-Pesa payment</b> asks for a category, suggesting the one used last time for that merchant</td>
+    <td><img src="docs/screenshots/notification-light.png" width="270" alt="Notification asking to categorize a Ksh480 payment, with Food, Transport and Other buttons"></td>
+    <td><img src="docs/screenshots/notification-dark.png" width="270" alt="The same notification in dark mode"></td>
+  </tr>
+  <tr>
+    <td><b>To categorize:</b> anything not yet filed, with the full category picker</td>
+    <td><img src="docs/screenshots/categorize-light.png" width="270" alt="Category picker sheet over the list of transactions to categorize"></td>
+    <td><img src="docs/screenshots/categorize-dark.png" width="270" alt="The category picker in the dark theme"></td>
+  </tr>
+  <tr>
+    <td><b>History</b>, by day, with each day's spending and its fees</td>
+    <td><img src="docs/screenshots/history-light.png" width="270" alt="History list grouped by day, each day showing the amount spent including M-Pesa fees"></td>
+    <td><img src="docs/screenshots/history-dark.png" width="270" alt="History in the dark theme"></td>
+  </tr>
+  <tr>
+    <td><b>Insights:</b> a month's money out by category, and the net</td>
+    <td><img src="docs/screenshots/insights-light.png" width="270" alt="Insights for November: donut chart, categories largest first, and net for the month"></td>
+    <td><img src="docs/screenshots/insights-dark.png" width="270" alt="Insights in the dark theme"></td>
+  </tr>
+</table>
 
 ## Privacy
 
