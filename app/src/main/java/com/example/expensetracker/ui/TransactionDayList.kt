@@ -26,13 +26,18 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.expensetracker.AppContainer
 import com.example.expensetracker.data.StoredTransaction
+import com.example.expensetracker.insights.DaySpending
+import com.example.expensetracker.insights.daySpending
 import com.example.expensetracker.notify.describe
+import com.example.expensetracker.notify.formatKsh
 import java.time.LocalDate
 
 /**
  * Transactions grouped under day headings, newest first. Tapping one opens the category picker to
  * (re)file it or read its original message. Shared by History and the category drill-down, which
  * hides each row's category tag ([showCategory] false) since every row there has the same one.
+ * History also shows what each day spent ([showDaySpending]); the drill-down doesn't, since its rows
+ * may be money in.
  */
 @Composable
 fun TransactionDayList(
@@ -40,6 +45,7 @@ fun TransactionDayList(
     container: AppContainer,
     modifier: Modifier = Modifier,
     showCategory: Boolean = true,
+    showDaySpending: Boolean = false,
 ) {
     val categories by remember { container.categories.observeAll() }.collectAsState(initial = emptyList())
     var pickingCode by rememberSaveable { mutableStateOf<String?>(null) }
@@ -52,7 +58,9 @@ fun TransactionDayList(
     // Bottom padding keeps the last rows clear of the floating "Add spending" button.
     LazyColumn(modifier, verticalArrangement = Arrangement.spacedBy(16.dp), contentPadding = PaddingValues(bottom = 96.dp)) {
         days.forEach { day ->
-            item(key = day.date.toString()) { DayHeading(dayLabel(day.date, today)) }
+            item(key = day.date.toString()) {
+                DayHeading(dayLabel(day.date, today), spending = if (showDaySpending) daySpending(day.entries) else null)
+            }
             item(key = "${day.date}-entries") {
                 Column(
                     Modifier
@@ -91,14 +99,39 @@ fun TransactionDayList(
     }
 }
 
+/** The day's label, and on the right what it spent, with any M-Pesa fees named so the total adds up. */
 @Composable
-private fun DayHeading(label: String) {
-    Text(
-        label,
-        style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(start = 4.dp),
-    )
+private fun DayHeading(label: String, spending: DaySpending?) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 4.dp),
+        verticalAlignment = Alignment.Top,
+    ) {
+        Text(
+            label,
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.weight(1f),
+        )
+        // A day with only money in or transfers spent nothing, and "Ksh0.00 spent" would just be noise.
+        if (spending != null && spending.totalCents > 0) {
+            Column(horizontalAlignment = Alignment.End) {
+                Text(
+                    "${formatKsh(spending.totalCents)} spent",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.SemiBold,
+                )
+                if (spending.feesCents > 0) {
+                    Text(
+                        "incl. ${formatKsh(spending.feesCents)} M-Pesa fees",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        }
+    }
 }
 
 @Composable

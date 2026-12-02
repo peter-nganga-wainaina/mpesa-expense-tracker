@@ -7,7 +7,9 @@ import com.example.expensetracker.data.TransactionEntity
 import com.example.expensetracker.data.TransactionWithCategory
 import com.example.expensetracker.data.toEntity
 import com.example.expensetracker.data.toStoredTransaction
+import com.example.expensetracker.insights.DaySpending
 import com.example.expensetracker.insights.Direction
+import com.example.expensetracker.insights.daySpending
 import com.example.expensetracker.insights.MonthSummary
 import com.example.expensetracker.insights.netCents
 import com.example.expensetracker.insights.summarize
@@ -22,8 +24,10 @@ import com.example.expensetracker.sms.ReceivedSms
 import com.example.expensetracker.sms.TransactionIngest
 import com.example.expensetracker.sms.TransactionNotifier
 import com.example.expensetracker.sms.TransactionStore
+import com.example.expensetracker.ui.groupByDay
 import com.example.expensetracker.unparsed.UnparsedMessage
 import com.example.expensetracker.unparsed.entryCodeFor
+import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.YearMonth
 import kotlinx.coroutines.runBlocking
@@ -207,6 +211,25 @@ class MoneyScenarioTest {
         assertEquals(-1_009_49L, phone.net(october))
     }
 
+    @Test
+    fun `a day's spending counts uncategorized spending and every fee, but not withdrawals or money received`() {
+        phone.receive(paid(code = "TS5P6Q7R8S", ksh = "500.00", to = "SUNRISE CAFE"))
+        phone.receive(
+            "TS6Q7R8S9T Confirmed. Ksh1,100.00 sent to ALICE  MWANGI 0700000001 on 18/10/26 at 8:07 AM. " +
+                "New M-PESA balance is Ksh25,000.00. Transaction cost, Ksh23.00."
+        )
+        phone.receive(
+            "TS7R8S9T1U Confirmed.on 18/10/26 at 8:37 AMWithdraw Ksh2,000.00 from 100001 - SAMPLE AGENT SHOP MAIN RD " +
+                "New M-PESA balance is Ksh19,000.00. Transaction cost, Ksh29.00."
+        )
+        phone.receive("TS8S9T1U2V Confirmed.You have received Ksh200.00 from ZIIDI on 18/10/26 5:06 PM. New M-PESA balance is Ksh14,000.00.")
+        phone.file("TS6Q7R8S9T", "Other")
+        phone.addCash("450", "Mama Mboga", "Food", at = LocalDateTime.of(2026, 10, 18, 9, 0))
+
+        // 500 (not yet filed) + 1,100 + 450 cash, plus the send's Ksh23 and the withdrawal's Ksh29 fees.
+        assertEquals(DaySpending(totalCents = 2_102_00L, feesCents = 52_00L), phone.spentOn(LocalDate.of(2026, 10, 18)))
+    }
+
     // Wording follows the anonymized samples in mpesa_samples/paid.txt.
     private fun paid(code: String, ksh: String, to: String, on: String = "18/10/26 at 12:30 PM") =
         "$code Confirmed. Ksh$ksh paid to $to. on $on.New M-PESA balance is Ksh9,000.00. Transaction cost, Ksh0.00."
@@ -265,6 +288,10 @@ private class Phone(vararg categoryNames: String) : TransactionStore, ManualEntr
     fun transfers(month: YearMonth): Map<String, Long> = totals(month, Direction.TRANSFER)
 
     fun net(month: YearMonth): Long = netCents(month, ledger())
+
+    /** What a day's heading in History shows as spent, taking the day as History groups it. */
+    fun spentOn(date: LocalDate): DaySpending? =
+        groupByDay(ledger()) { checkNotNull(it.transaction.occurredAt) }.firstOrNull { it.date == date }?.let { daySpending(it.entries) }
 
     /** The "M-Pesa fees" line under money out. */
     fun fees(month: YearMonth): Long = summary(month, Direction.OUT).feesCents

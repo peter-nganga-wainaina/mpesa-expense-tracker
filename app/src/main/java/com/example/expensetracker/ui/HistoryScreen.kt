@@ -28,7 +28,7 @@ fun HistoryScreen(container: AppContainer, modifier: Modifier = Modifier) {
                 Text("Nothing yet. M-Pesa transactions will appear here.", style = MaterialTheme.typography.bodyLarge)
             }
         } else {
-            TransactionDayList(items, container)
+            TransactionDayList(items, container, showDaySpending = true)
         }
     }
 }

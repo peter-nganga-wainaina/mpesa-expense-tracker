@@ -23,6 +23,7 @@ Status: ✅ done · ⏳ in progress · ⬜ not started
 | 4 | ✅ Smart picks | Merchant memory first, then most-used categories, behind `CategorySuggester` |
 | 6 | ✅ Setup and backfill | First-run setup (permissions, first import of 0/7/14/30 days, battery), inbox sweep on app open and daily |
 | — | ✅ Original message | Each transaction keeps its full SMS; "Show original message" in the picker shows it (selectable) |
+| — | ✅ Day spending in History | Each day heading shows what the day spent: money out, uncategorized included, plus M-Pesa fees, named on a second line ("incl. Ksh52.00 M-Pesa fees"). Withdrawals and money received don't count; days that spent nothing show no amount. |
 
 ## Milestone 5: insights ✅
 
