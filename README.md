@@ -12,9 +12,30 @@ The app then shows spending per category, month by month.
   same merchant, then the most-used ones.
 - **Insights:** money out and money in per category with a donut chart, the month's net, and
   M-Pesa fees as their own line.
+- **History** grouped by day, with what each day spent (M-Pesa fees included and shown).
 - **Manual entries** for cash and card spending.
 - **Self-updating:** new versions are offered in the app and installed with Android's prompt.
 - Light and dark themes.
+
+## Screenshots
+
+Shown with made-up sample data.
+
+**A new M-Pesa payment** asks for a category, suggesting the one used last time for that merchant (light, then dark)
+
+![Notification asking to categorize a Ksh480 payment, with Food, Transport and Other buttons](docs/screenshots/notification-light.png) ![The same notification in dark mode](docs/screenshots/notification-dark.png)
+
+**To categorize:** anything not yet filed, with the full category picker (light, then dark)
+
+![Category picker sheet over the list of transactions to categorize](docs/screenshots/categorize-light.png) ![The category picker in the dark theme](docs/screenshots/categorize-dark.png)
+
+**History**, by day, with each day's spending and its fees (light, then dark)
+
+![History list grouped by day, each day showing the amount spent including M-Pesa fees](docs/screenshots/history-light.png) ![History in the dark theme](docs/screenshots/history-dark.png)
+
+**Insights:** a month's money out by category, and the net (light, then dark)
+
+![Insights for November: donut chart, categories largest first, and net for the month](docs/screenshots/insights-light.png) ![Insights in the dark theme](docs/screenshots/insights-dark.png)
 
 ## Privacy
 
